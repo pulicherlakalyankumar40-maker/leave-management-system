@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Leave Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="navbar">
+        <h2>My Leave Requests</h2>
+
+        <div>
+            <a href="/dashboard">Dashboard</a> |
+            <a href="/apply_leave">Apply Leave</a> |
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <table>
+
+        <tr>
+            <th>Leave ID</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+        </tr>
+
+        {% for leave in leaves %}
+
+        <tr>
+
+            <td>{{ leave.leave_id }}</td>
+
+            <td>{{ leave.start_date }}</td>
+
+            <td>{{ leave.end_date }}</td>
+
+            <td>{{ leave.reason }}</td>
+
+            <td>
+
+                {% if leave.status == "Approved" %}
+                    <span style="color:green;font-weight:bold;">
+                        {{ leave.status }}
+                    </span>
+
+                {% elif leave.status == "Rejected" %}
+                    <span style="color:red;font-weight:bold;">
+                        {{ leave.status }}
+                    </span>
+
+                {% else %}
+                    <span style="color:orange;font-weight:bold;">
+                        {{ leave.status }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+</html>

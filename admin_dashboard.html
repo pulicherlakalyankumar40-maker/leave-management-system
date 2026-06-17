@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+```
+<div class="navbar">
+    <h2>Admin Dashboard</h2>
+
+    <div>
+        <a href="/dashboard">Home</a> |
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<div class="cards">
+
+    <div class="stat-card">
+        <h3>Total Requests</h3>
+        <p>{{ leave_requests|length }}</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Review</h3>
+        <p>🕒</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Leave Manager</h3>
+        <p>👨‍💼</p>
+    </div>
+
+</div>
+
+<br><br>
+
+<div class="card">
+
+    <h2>Employee Leave Requests</h2>
+
+    <table>
+
+        <tr>
+            <th>Employee</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for leave in leave_requests %}
+
+        <tr>
+
+            <td>{{ leave.name }}</td>
+
+            <td>{{ leave.start_date }}</td>
+
+            <td>{{ leave.end_date }}</td>
+
+            <td>{{ leave.reason }}</td>
+
+            <td>
+
+                {% if leave.status == "Approved" %}
+                    <span style="color:green;font-weight:bold;">
+                        ✔ Approved
+                    </span>
+
+                {% elif leave.status == "Rejected" %}
+                    <span style="color:red;font-weight:bold;">
+                        ✖ Rejected
+                    </span>
+
+                {% else %}
+                    <span style="color:orange;font-weight:bold;">
+                        ⏳ Pending
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if leave.status == "Pending" %}
+
+                <a href="/approve/{{ leave.leave_id }}">
+                    <button class="approve">
+                        Approve
+                    </button>
+                </a>
+
+                <a href="/reject/{{ leave.leave_id }}">
+                    <button class="reject">
+                        Reject
+                    </button>
+                </a>
+
+                {% else %}
+                    Completed
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+```
+
+</div>
+
+</body>
+</html>

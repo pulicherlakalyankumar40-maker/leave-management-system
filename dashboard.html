@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <div class="navbar">
+        <h2>Leave Management System</h2>
+
+        <div>
+            <a href="/apply_leave">Apply Leave</a> |
+            <a href="/view_leaves">My Leaves</a> |
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <h2 style="color:white; margin-bottom:20px;">
+        Welcome, {{ name }}
+    </h2>
+
+    <div class="cards">
+
+        <div class="stat-card">
+            <h3>Total Leaves</h3>
+            <p>{{ total }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Approved</h3>
+            <p>{{ approved }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p>{{ pending }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Rejected</h3>
+            <p>{{ rejected }}</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

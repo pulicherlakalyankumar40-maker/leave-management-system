@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Apply Leave</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h2>Apply Leave</h2>
+
+        <form action="/apply_leave" method="POST">
+
+            <label>Start Date</label>
+            <input type="date" name="start_date">
+
+            <label>End Date</label>
+            <input type="date" name="end_date">
+
+            <label>Reason</label>
+            <textarea name="reason"></textarea>
+
+            <button type="submit">
+                Submit Request
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>
